@@ -1,13 +1,14 @@
 # Information
 Macintosh LC port of [MacLC_MiSTer](https://github.com/MiSTer-devel/MacLC_MiSTer) by Dani Sarfati.
 
-68020 at 16 MHz, 2, 4 or 6 MB of RAM, 640x480 video with up to 256 colours, sound and one SCSI hard disk.
+68020 at 16 MHz, 2, 4 or 6 MB of RAM, 640x480 video with up to 256 colours, sound, one SCSI hard disk and
+a floppy drive.
 
 It needs the powerpack with PSRAM, which holds the video memory.
 
 Differences with the MiSTer core:
 - 6 MB of RAM at most.
-- No floppy drives, no serial ports and no CD-ROM.
+- No serial ports and no CD-ROM.
 - One hard disk.
 - 640x480 monitor only.
 
@@ -23,6 +24,12 @@ The settings that the Mac keeps in its battery backed memory (PRAM) are saved if
 when they have changed, and on a reset. To have both mounted automatically, name the files `MACLC.HD0` (disk)
 and `MACLC.HD1` (PRAM), and don't use `MACLC.VHD`.
 
+Floppy disks are raw images (`.DSK`, `.IMG`) of 400K, 800K, 720K or 1.44 MB, mounted with `Mount Floppy`.
+DiskCopy 4.2 images must be converted to raw images first. Each sector goes to the image as soon as the Mac
+writes it. A disk can be erased, but only to the size of its image: a 720K disk can't become an 800K one. To
+change the disk, drag it to the Trash first, then mount another image. A disk that wasn't ejected this way stays
+on the desktop after the change, as on a real Mac.
+
 Shut down from the `Special` menu before loading another core.
 
 OSD entries:
@@ -32,7 +39,10 @@ OSD entries:
 
 # LEDs
 - LED0: ROM download in progress
-- LED1: Hard disk or PRAM access
+- LED1: Hard disk, PRAM or floppy access
 
 # Changelog
 - 0.1. Initial release
+- 0.2. Floppy drive (read only)
+- 0.3. 400K and 800K floppy disks can be written
+- 0.4. 720K and 1.44 MB floppy disks can be written
